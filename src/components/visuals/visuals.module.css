@@ -1,6 +1,6 @@
 .split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   height: 620px;
 }
 
@@ -12,6 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
   padding: 48px;
 }
 
@@ -43,7 +44,7 @@
   left: 50%;
   margin-left: -230px;
   top: 96px;
-  filter: blur(1.5px) brightness(0.7);
+  filter: blur(2.5px) brightness(0.85);
   transform-origin: bottom;
 }
 
@@ -221,56 +222,73 @@
 .banner {
   display: flex;
   gap: 12px;
+  align-items: flex-start;
   padding: 12px 14px;
   border-radius: 20px;
-  background: rgba(38, 39, 42, 0.72);
-  backdrop-filter: blur(30px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+  background: rgba(38, 38, 42, 0.75);
+  backdrop-filter: blur(40px) saturate(190%);
+  -webkit-backdrop-filter: blur(40px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 14px 36px -10px rgba(0, 0, 0, 0.65),
+    0 4px 12px -2px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   font-size: 13px;
   line-height: 1.35;
 }
 
-.banner div {
+.bannerIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  object-fit: cover;
+}
+
+.bannerContent {
   display: flex;
   flex-direction: column;
   min-width: 0;
   flex: 1;
 }
 
-.banner strong {
-  font-weight: 590;
-}
-
-.banner span {
-  color: var(--text-2);
-}
-
-.bannerApp {
+.bannerHeader {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-3) !important;
+  align-items: center;
   margin-bottom: 2px;
 }
 
-.bannerApp em {
-  font-style: normal;
-  text-transform: none;
-  letter-spacing: 0;
+.appName {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(235, 235, 245, 0.6);
 }
 
-.appIcon {
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background:
-    linear-gradient(90deg, transparent 39%, #d9d9d9 39% 50%, #111 50% 61%, transparent 61%) 0 9px / 100% 100% no-repeat,
-    radial-gradient(circle at 50% 0%, #3c3c3f, #0c0c0d 70%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.time {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: rgba(235, 235, 245, 0.45);
+}
+
+.bannerTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+  display: block;
+}
+
+.bannerBody {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.38;
+  color: rgba(235, 235, 245, 0.85);
 }
 
 .activityCol {
@@ -281,81 +299,266 @@
   gap: 18px;
 }
 
-.island {
+.tracker {
+  width: 100%;
+  max-width: 310px;
+  padding: 14px 16px 12px;
+  border-radius: 28px;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 16px 36px -8px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.trackerHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trackerTitle {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.trackerSub {
+  font-size: 12.5px;
+  color: rgba(235, 235, 245, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.trackerRail {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  margin: 12px 0 10px;
+}
+
+.trackerLine {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.trackerLine span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #7c85e6;
+  transform-origin: left;
+}
+
+.trackerNode {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1c1c1e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(235, 235, 245, 0.35);
+  transition: color 0.6s var(--ease), background 0.6s var(--ease);
+}
+
+.trackerNode svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trackerNode[data-state="done"] {
+  color: #fff;
+  background: linear-gradient(135deg, #7c85e6 0%, #5e6ad2 100%);
+  border-color: transparent;
+}
+
+.trackerNode[data-state="running"] {
+  color: #fff;
+  background: linear-gradient(135deg, #7c85e6 0%, #5e6ad2 100%);
+  border-color: transparent;
+  animation: nodePulse 1.6s ease-out infinite;
+}
+
+.trackerFoot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 220px;
-  height: 40px;
-  padding: 0 10px 0 14px;
-  border-radius: 24px;
-  background: #000;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
-.islandMark {
-  width: 11px;
-  height: 18px;
-  background: linear-gradient(90deg, #e6e6e6 50%, #555 50%);
-  clip-path: polygon(50% 0, 100% 18%, 100% 100%, 0 100%, 0 18%);
+.trackerWho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: rgba(235, 235, 245, 0.85);
 }
 
-.islandRing svg {
+.trackerAvatar {
   width: 22px;
   height: 22px;
-  transform: rotate(-90deg);
+  border-radius: 6px;
+  object-fit: cover;
 }
 
-.islandRing circle {
+.trackerActions {
+  display: flex;
+  gap: 8px;
+}
+
+.trackerActions i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 28px;
+  border-radius: 999px;
+  background: #3a3a3d;
+}
+
+.trackerActions i:last-child {
+  background: #2c2c2e;
+}
+
+.trackerActions svg {
+  width: 14px;
+  height: 14px;
   fill: none;
-  stroke-width: 2.6;
-  stroke: rgba(255, 255, 255, 0.15);
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
 }
 
-.islandRing circle + circle {
-  stroke: #9ba3ff;
-  stroke-linecap: round;
+.trackerActions rect {
+  fill: #fff;
+  stroke: none;
+}
+
+@keyframes nodePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(155, 163, 255, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(155, 163, 255, 0);
+  }
 }
 
 .activity {
   width: 100%;
-  max-width: 300px;
-  padding: 14px;
-  border-radius: 22px;
-  background: rgba(30, 31, 33, 0.8);
-  backdrop-filter: blur(30px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  max-width: 310px;
+  padding: 15px 16px;
+  border-radius: 24px;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 48px -12px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  font-size: 13px;
+  gap: 13px;
 }
 
 .activityTop {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-.activityTop div {
+.activityIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  object-fit: cover;
+}
+
+.activityInfo {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
+  gap: 2px;
 }
 
-.activityTop strong {
-  font-weight: 590;
+.activityTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.activityTop span {
-  color: var(--text-2);
+.activityMeta {
+  font-size: 12px;
+  color: rgba(235, 235, 245, 0.6);
 }
 
-.activityTop em {
+.activityProgress {
   font-style: normal;
   font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
   color: #9ba3ff;
+}
+
+.activityTrack {
+  position: relative;
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.activityTrack span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6366f1, #9ba3ff);
+  box-shadow: 0 0 12px rgba(155, 163, 255, 0.5);
+  transform-origin: left;
+}
+
+.activityTrack span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 2.2s var(--ease) infinite;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activityTrack span::after,
+  .trackerNode[data-state="running"] {
+    animation: none;
+  }
 }
 
 .diagram {
@@ -378,8 +581,8 @@
 }
 
 .nodeLine path {
-  stroke: url(#wire);
-  stroke-width: 1.5;
+  stroke: rgba(237, 239, 242, 0.5);
+  stroke-width: 1;
   fill: none;
 }
 
@@ -389,8 +592,7 @@
 }
 
 .packet {
-  fill: #c3c8ff;
-  filter: drop-shadow(0 0 6px #8b93ff);
+  fill: rgba(237, 239, 242, 0.95);
 }
 
 .node > rect,
@@ -436,7 +638,18 @@
 }
 
 .chipDot {
-  fill: var(--green);
+  fill: rgba(237, 239, 242, 0.9);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .chipText {
@@ -450,14 +663,21 @@
 }
 
 .blocked .cross {
-  stroke: var(--red);
+  stroke: rgba(237, 239, 242, 0.8);
   stroke-dasharray: none;
-  stroke-width: 1.6;
+  stroke-width: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .chipDot {
+    animation: none;
+  }
 }
 
 @media (max-width: 900px) {
   .split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
   }
 

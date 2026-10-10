@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { Section } from "@/content/site";
 
 import Icon from "./icon";
+import IsoFigure from "./iso-figure";
 import Reveal from "./reveal";
 import SectionLabel from "./section-label";
 import styles from "./feature-section.module.css";
@@ -28,7 +29,11 @@ export default function FeatureSection({ section, children }: { section: Section
                 <span className={styles.figure}>
                   FIG {section.index.replace(".0", "")}.{i + 1}
                 </span>
-                <Icon name={point.icon} size={18} className={styles.icon} />
+                {point.figure ? (
+                  <IsoFigure name={point.figure} className={styles.art} />
+                ) : (
+                  <Icon name={point.icon} size={18} className={styles.icon} />
+                )}
                 <h3>{point.title}</h3>
                 <p>{point.body}</p>
               </Reveal>

@@ -7,7 +7,6 @@ import { useScrollDirection } from "@/hooks/use-scroll-direction";
 import { ease } from "@/lib/motion";
 
 import Brand from "./brand";
-import Button from "./button";
 import styles from "./nav.module.css";
 
 export default function Nav() {
@@ -22,16 +21,19 @@ export default function Nav() {
     >
       <div className={styles.inner}>
         <Brand />
-        <nav className={styles.links} aria-label="Sections">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <Button href="#download" size="sm">
-          Download
-        </Button>
+        <div className={styles.end}>
+          <nav className={styles.links} aria-label="Sections">
+            {nav.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <span className={styles.divider} aria-hidden />
+          <a href="#download" className={styles.cta}>
+            Download
+          </a>
+        </div>
       </div>
     </motion.header>
   );

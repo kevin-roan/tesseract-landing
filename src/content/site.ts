@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/icon";
+import type { FigureName } from "@/components/iso-figure";
 
 export const site = {
   name: "Tesseract",
@@ -13,8 +14,8 @@ export type Shot = { src: string; alt: string; tone: "dark" | "light" };
 export const shots = {
   inboxDark: { src: "/screens/inbox-dark.png", alt: "Tesseract inbox with finished Claude runs", tone: "dark" },
   inboxLight: { src: "/screens/inbox-light.png", alt: "Tesseract inbox in light mode", tone: "light" },
-  runDark: { src: "/screens/run-dark.png", alt: "A finished Claude run with its summary", tone: "dark" },
-  runLight: { src: "/screens/run-light.png", alt: "Claude run showing Bash and Write steps", tone: "light" },
+  runDark: { src: "/hero-phone.jpeg", alt: "Tesseract phone app home and Claude run", tone: "dark" },
+  runLight: { src: "/phone-tasks.jpeg", alt: "Tesseract phone app tasks view", tone: "light" },
   projects: { src: "/screens/projects-dark.png", alt: "Projects with status, framework and branch", tone: "dark" },
 } satisfies Record<string, Shot>;
 
@@ -23,23 +24,19 @@ export const nav = [
   { label: "Inbox", href: "#inbox" },
   { label: "Projects", href: "#projects" },
   { label: "Security", href: "#security" },
-  { label: "Download", href: "#download" },
 ];
 
 export const hero = {
-  announcement: { tag: "New", label: "Build progress in Live Activities", href: "#inbox" },
   title: ["The development machine", "in your pocket"],
   lead: "Tesseract runs Claude Code in a private sandbox and puts the whole machine in your pocket: agents, builds, terminals and a live display.",
   primary: { label: "Download for iPhone", href: "#download" },
   secondary: { label: "Get the Android app", href: "#download" },
 };
 
-export const toolchain = ["Claude Code", "Expo", "React Native", "Electron", "Android SDK", "Bun", "Node.js", "Python", "Docker", "Tailscale"];
-
 export const statement =
   "Tesseract is a new kind of development machine. It lives in a container on your own server, runs Claude Code around the clock and answers to your phone. Ask for a change, approve it from your Lock Screen and download the build, wherever you are.";
 
-export type Point = { icon: IconName; title: string; body: string };
+export type Point = { icon: IconName; figure?: FigureName; title: string; body: string };
 
 export type Section = {
   id: string;
@@ -58,9 +55,9 @@ export const sections: Section[] = [
     title: "Claude Code that keeps working when you put your phone down",
     body: "Start a run from anywhere and follow every tool call, diff and test result as it streams in. Claude works inside your sandbox, with your repos, your toolchains and your tests.",
     points: [
-      { icon: "terminal", title: "Live tool steps", body: "Bash, edits and writes stream in as Claude makes them." },
-      { icon: "sparkle", title: "Plan or full access", body: "Pick a mode per run and switch models on the fly." },
-      { icon: "microphone", title: "Talk instead of type", body: "Voice prompts are transcribed inside your sandbox." },
+      { icon: "terminal", figure: "toolSteps", title: "Live tool steps", body: "Bash, edits and writes stream in as Claude makes them." },
+      { icon: "sparkle", figure: "modes", title: "Plan or full access", body: "Pick a mode per run and switch models on the fly." },
+      { icon: "microphone", figure: "voice", title: "Talk instead of type", body: "Voice prompts are transcribed inside your sandbox." },
     ],
   },
   {
@@ -70,9 +67,9 @@ export const sections: Section[] = [
     title: "Only the things that need you",
     body: "Permission prompts, questions and finished runs land in a single inbox. Approve with a tap, and Claude picks up where it stopped.",
     points: [
-      { icon: "shield", title: "Remote approvals", body: "Allow or deny a tool call without opening a laptop." },
-      { icon: "bell", title: "One push per run", body: "Each finished run sends exactly one notification." },
-      { icon: "monitor", title: "Live Activities", body: "Build progress on the Lock Screen and in the Dynamic Island." },
+      { icon: "shield", figure: "approvals", title: "Remote approvals", body: "Allow or deny a tool call without opening a laptop." },
+      { icon: "bell", figure: "pushRuns", title: "One push per run", body: "Each finished run sends exactly one notification." },
+      { icon: "monitor", figure: "liveActivity", title: "Live Activities", body: "Build progress on the Lock Screen and in the Dynamic Island." },
     ],
   },
   {
@@ -82,9 +79,9 @@ export const sections: Section[] = [
     title: "Every project, build and port in one place",
     body: "Clone a repo, queue a build and keep dev servers running even when your phone disconnects. Finished artifacts come with a checksum and are ready to download.",
     points: [
-      { icon: "package", title: "Real builds", body: "Android APK and AAB, Linux AppImage, Windows installers and web." },
-      { icon: "files", title: "Verified artifacts", body: "Every artifact gets a SHA-256 and a predictable name." },
-      { icon: "globe", title: "Ports on your tailnet", body: "Open a running dev server straight from the app." },
+      { icon: "package", figure: "builds", title: "Real builds", body: "Android APK and AAB, Linux AppImage, Windows installers and web." },
+      { icon: "files", figure: "artifacts", title: "Verified artifacts", body: "Every artifact gets a SHA-256 and a predictable name." },
+      { icon: "globe", figure: "ports", title: "Ports on your tailnet", body: "Open a running dev server straight from the app." },
     ],
   },
   {
@@ -94,9 +91,9 @@ export const sections: Section[] = [
     title: "Your machine, on your network",
     body: "The sandbox is reachable only over your Tailscale network, and every request is authenticated. The host just runs Docker. Nothing is exposed to the internet.",
     points: [
-      { icon: "lock", title: "Tailnet only", body: "WireGuard end to end. No public ports, no tunnels." },
-      { icon: "shield", title: "Token auth", body: "Every request and socket is authenticated." },
-      { icon: "desktop", title: "Clean host", body: "Toolchains, caches and secrets stay in the container." },
+      { icon: "lock", figure: "vault", title: "Tailnet only", body: "WireGuard end to end. No public ports, no tunnels." },
+      { icon: "shield", figure: "tokens", title: "Token auth", body: "Every request and socket is authenticated." },
+      { icon: "desktop", figure: "container", title: "Clean host", body: "Toolchains, caches and secrets stay in the container." },
     ],
   },
 ];
@@ -145,14 +142,53 @@ export const more: Point[] = [
   { icon: "desktop", title: "Desktop companion", body: "A native Linux app for the same sandbox." },
 ];
 
-export type Download = { id: string; icon: IconName; label: string; detail: string; href?: string };
+export type Download = {
+  id: string;
+  icon: IconName;
+  label: string;
+  detail: string;
+  action: string;
+  tone: "light" | "green" | "yellow";
+  href?: string;
+};
 
 export const downloads: Download[] = [
-  { id: "ios", icon: "apple", label: "App Store", detail: "iPhone · iOS 18+", href: process.env.NEXT_PUBLIC_APP_STORE_URL },
-  { id: "play", icon: "play", label: "Google Play", detail: "Android 10+", href: process.env.NEXT_PUBLIC_PLAY_STORE_URL },
-  { id: "apk", icon: "android", label: "Android APK", detail: "Direct install", href: process.env.NEXT_PUBLIC_APK_URL },
-  { id: "desktop", icon: "linux", label: "Desktop", detail: "Linux · GTK 4", href: process.env.NEXT_PUBLIC_DESKTOP_URL },
-  { id: "sandbox", icon: "docker", label: "Sandbox", detail: "Any Docker host", href: process.env.NEXT_PUBLIC_SANDBOX_URL },
+  {
+    id: "ios",
+    icon: "apple",
+    label: "iOS",
+    detail: "iPhone · iOS 18+",
+    action: "Download for Apple",
+    tone: "light",
+    href: "https://github.com/kevin-roan/tesseract/releases/",
+  },
+  {
+    id: "macos",
+    icon: "apple",
+    label: "macOS",
+    detail: "Apple Silicon & Intel",
+    action: "Download for Apple",
+    tone: "light",
+    href: "https://github.com/kevin-roan/tesseract/releases/",
+  },
+  {
+    id: "android",
+    icon: "android",
+    label: "Android",
+    detail: "APK · Android 10+",
+    action: "Get Android APK",
+    tone: "green",
+    href: "https://github.com/kevin-roan/tesseract/releases/",
+  },
+  {
+    id: "linux",
+    icon: "linux",
+    label: "Linux",
+    detail: "AppImage & Tarball",
+    action: "Download for Linux",
+    tone: "yellow",
+    href: "https://github.com/kevin-roan/tesseract/releases/",
+  },
 ];
 
 export const cta = {
@@ -161,9 +197,39 @@ export const cta = {
 };
 
 export const footer = {
+  author: {
+    name: "Kevin Roan",
+    href: "https://github.com/kevin-roan",
+    coffeeHref: "https://buymeacoffee.com/kevinroan",
+  },
   columns: [
-    { title: "Product", links: [{ label: "Agents", href: "#agents" }, { label: "Inbox", href: "#inbox" }, { label: "Projects", href: "#projects" }, { label: "Security", href: "#security" }] },
-    { title: "Platforms", links: [{ label: "iPhone", href: "#download" }, { label: "Android", href: "#download" }, { label: "Linux desktop", href: "#download" }, { label: "Sandbox image", href: "#download" }] },
+    {
+      title: "Product",
+      links: [
+        { label: "Agents", href: "#agents" },
+        { label: "Inbox", href: "#inbox" },
+        { label: "Projects", href: "#projects" },
+        { label: "Security", href: "#security" },
+      ],
+    },
+    {
+      title: "Platforms",
+      links: [
+        { label: "iOS", href: "https://github.com/kevin-roan/tesseract/releases/" },
+        { label: "macOS", href: "https://github.com/kevin-roan/tesseract/releases/" },
+        { label: "Android", href: "https://github.com/kevin-roan/tesseract/releases/" },
+        { label: "Linux", href: "https://github.com/kevin-roan/tesseract/releases/" },
+      ],
+    },
+    {
+      title: "Community",
+      links: [
+        { label: "GitHub", href: "https://github.com/kevin-roan/tesseract" },
+        { label: "Releases", href: "https://github.com/kevin-roan/tesseract/releases/" },
+        { label: "Kevin Roan", href: "https://github.com/kevin-roan" },
+        { label: "Buy Me a Coffee", href: "https://buymeacoffee.com/kevinroan" },
+      ],
+    },
   ],
   note: "Claude is a trademark of Anthropic.",
 };

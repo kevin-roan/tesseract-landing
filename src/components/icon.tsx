@@ -36,6 +36,8 @@ const paths = {
   globe: "M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z",
   lock: "M6 11h12v9H6zM8 11V8a4 4 0 018 0v3",
   chevron: "M9 6l6 6-6 6",
+  ellipsis: "M5 12h.01M12 12h.01M19 12h.01",
+  coffee: "M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3",
 } as const;
 
 export type IconName = keyof typeof paths;
