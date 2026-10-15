@@ -51,6 +51,13 @@ export default function Footer() {
       </div>
       <div className={`container ${styles.bottom}`}>
         <span>{footer.note}</span>
+        <nav className={styles.legal} aria-label="Legal">
+          {footer.legal.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
         <span>
           Developed by{" "}
           <a href={footer.author.href} target="_blank" rel="noopener noreferrer">

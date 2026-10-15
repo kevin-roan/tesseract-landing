@@ -20,17 +20,17 @@ export const shots = {
 } satisfies Record<string, Shot>;
 
 export const nav = [
-  { label: "Agents", href: "#agents" },
-  { label: "Inbox", href: "#inbox" },
-  { label: "Projects", href: "#projects" },
-  { label: "Security", href: "#security" },
+  { label: "Agents", href: "/#agents" },
+  { label: "Inbox", href: "/#inbox" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Security", href: "/#security" },
 ];
 
 export const hero = {
   title: ["The development machine", "in your pocket"],
   lead: "Tesseract runs Claude Code in a private sandbox and puts the whole machine in your pocket: agents, builds, terminals and a live display.",
-  primary: { label: "Download for iPhone", href: "#download" },
-  secondary: { label: "Get the Android app", href: "#download" },
+  primary: { label: "Download for iPhone", href: "/#download" },
+  secondary: { label: "Get the Android app", href: "/#download" },
 };
 
 export const statement =
@@ -206,10 +206,10 @@ export const footer = {
     {
       title: "Product",
       links: [
-        { label: "Agents", href: "#agents" },
-        { label: "Inbox", href: "#inbox" },
-        { label: "Projects", href: "#projects" },
-        { label: "Security", href: "#security" },
+        { label: "Agents", href: "/#agents" },
+        { label: "Inbox", href: "/#inbox" },
+        { label: "Projects", href: "/#projects" },
+        { label: "Security", href: "/#security" },
       ],
     },
     {
@@ -231,5 +231,68 @@ export const footer = {
       ],
     },
   ],
+  legal: [
+    { label: "Support", href: "/support" },
+    { label: "Terms", href: "/terms" },
+  ],
   note: "Claude is a trademark of Anthropic.",
+};
+
+const repo = "https://github.com/kevin-roan/tesseract";
+
+export const support = {
+  title: "Support",
+  lead: "Stuck on setup, a build or a connection? Here is where to get help. This page has no forms and collects nothing; every channel below opens in the place you choose to write.",
+  email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL,
+  channels: [
+    {
+      icon: "shield",
+      title: "Report a bug",
+      body: "Something broke or behaves unexpectedly. Open an issue with the steps to reproduce it.",
+      action: "Open an issue",
+      href: `${repo}/issues/new`,
+    },
+    {
+      icon: "sparkle",
+      title: "Request a feature",
+      body: "Missing a toolchain, a build target or a workflow? Describe what you are trying to do.",
+      action: "Suggest a feature",
+      href: `${repo}/issues/new`,
+    },
+    {
+      icon: "package",
+      title: "Release notes",
+      body: "Check what changed in the latest version, and whether your issue is already fixed.",
+      action: "View releases",
+      href: `${repo}/releases/`,
+    },
+  ] satisfies { icon: IconName; title: string; body: string; action: string; href: string }[],
+  checklist: [
+    "App version and platform (iOS, Android, macOS or Linux)",
+    "Sandbox image version and host OS",
+    "What you did, what you expected and what happened instead",
+    "Relevant logs or screenshots, with tokens and secrets removed",
+  ],
+  faq: [
+    {
+      q: "The app can't reach my sandbox",
+      a: "Make sure Tailscale is connected on both your phone and the server, and that both are on the same tailnet. The sandbox has no public address, so it is only reachable while you are on your tailnet. Then check that the container is running and that the sandbox address and token in the app are correct.",
+    },
+    {
+      q: "I'm not getting notifications",
+      a: "Allow notifications for Tesseract in your device settings, and check that Focus or Do Not Disturb isn't silencing them. Each finished run sends one notification, and approval requests also appear in the in-app inbox.",
+    },
+    {
+      q: "A build failed",
+      a: "Open the build in the Projects tab to see the full log for each stage. Most failures come from a missing toolchain or dependency inside the sandbox. If the log points at Tesseract itself, open an issue and attach it.",
+    },
+    {
+      q: "Claude stopped in the middle of a run",
+      a: "Check the inbox: the run is usually waiting for your approval or an answer. If it stopped with an error, confirm that the Claude account selected for the project is signed in and has remaining usage.",
+    },
+    {
+      q: "Where is my code stored?",
+      a: "In the sandbox container on your own server. Your repos, prompts, credentials and build artifacts stay there. This website doesn't collect them, and this support page doesn't store anything you type.",
+    },
+  ],
 };

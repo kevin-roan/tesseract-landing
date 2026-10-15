@@ -37,7 +37,7 @@ export default function SectionLabel({ label }: SectionLabelProps) {
     <nav className={styles.root} aria-label="Breadcrumb">
       <ol className={styles.list}>
         <li className={styles.item}>
-          <a href="#top" className={styles.link}>
+          <a href="/#top" className={styles.link}>
             Home
           </a>
         </li>

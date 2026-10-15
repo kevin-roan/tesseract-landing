@@ -30,7 +30,7 @@ export default function Nav() {
             ))}
           </nav>
           <span className={styles.divider} aria-hidden />
-          <a href="#download" className={styles.cta}>
+          <a href="/#download" className={styles.cta}>
             Download
           </a>
         </div>
