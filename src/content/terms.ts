@@ -1,4 +1,4 @@
-export type TermsSection = { id: string; title: string; body: string[] };
+import type { LegalDoc } from "@/components/legal-document";
 
 export const terms = {
   title: "Terms of Use",
@@ -57,7 +57,7 @@ export const terms = {
       title: "Your data",
       body: [
         "Your repositories, prompts, credentials and build artifacts live in the sandbox you run. You keep all rights to your content.",
-        "Notifications are delivered through your device platform's push notification service. This website doesn't use forms, and the support page doesn't store anything you enter.",
+        "Notifications are delivered through your device platform's push notification service. This website doesn't use forms, and the support page doesn't store anything you enter. See the Privacy Policy for details.",
       ],
     },
     {
@@ -108,5 +108,5 @@ export const terms = {
       title: "Contact",
       body: ["Questions about these terms? Reach us through the support page."],
     },
-  ] satisfies TermsSection[],
-};
+  ],
+} satisfies LegalDoc;
