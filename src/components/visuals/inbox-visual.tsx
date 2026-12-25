@@ -163,7 +163,7 @@ export default function InboxVisual() {
         <Notifications />
 
         <div className={styles.inboxPhone}>
-          <Device shot={shots.inboxDark} width="100%" />
+          <Device shot={shots.inbox} width="100%" />
         </div>
 
         <motion.div

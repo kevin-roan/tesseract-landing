@@ -22,7 +22,7 @@ export default function AgentsVisual() {
     <Panel>
       <div ref={ref} className={styles.split}>
         <div className={styles.cardCol}>
-          <UiCard title="Fix login crash" meta="Opus · expensifo">
+          <UiCard title="Fix login crash" meta="Opus · pocket-notes">
             <div className={styles.prompt}>
               The app crashes after login on Android. Find it, fix it and build a release APK.
             </div>
@@ -51,10 +51,10 @@ export default function AgentsVisual() {
         </div>
         <div className={styles.phoneCol}>
           <motion.div className={styles.phoneBack} style={{ y: back }}>
-            <Device shot={shots.runLight} width="100%" />
+            <Device shot={shots.machine} width="100%" />
           </motion.div>
           <motion.div className={styles.phoneFront} style={{ y: front }}>
-            <Device shot={shots.runDark} width="100%" />
+            <Device shot={shots.run} width="100%" />
           </motion.div>
         </div>
       </div>

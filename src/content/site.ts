@@ -9,15 +9,22 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100",
 };
 
-export type Shot = { src: string; alt: string; tone: "dark" | "light" };
+export type Shot = { src: string; alt: string };
 
 export const shots = {
-  inboxDark: { src: "/screens/inbox-dark.png", alt: "Tesseract inbox with finished Claude runs", tone: "dark" },
-  inboxLight: { src: "/screens/inbox-light.png", alt: "Tesseract inbox in light mode", tone: "light" },
-  runDark: { src: "/hero-phone.jpeg", alt: "Tesseract phone app home and Claude run", tone: "dark" },
-  runLight: { src: "/phone-tasks.jpeg", alt: "Tesseract phone app tasks view", tone: "light" },
-  projects: { src: "/screens/projects-dark.png", alt: "Projects with status, framework and branch", tone: "dark" },
+  chats: { src: "/screens/iphone-chats.png", alt: "Chats grouped by project, with one waiting for an answer" },
+  inbox: { src: "/screens/iphone-inbox.png", alt: "Inbox with a question from Claude, a shared APK and finished runs" },
+  run: { src: "/screens/iphone-run.png", alt: "Finished Claude run with a summary of the changes" },
+  projects: { src: "/screens/iphone-projects.png", alt: "Projects with framework, status and branch" },
+  machine: { src: "/screens/iphone-machine.png", alt: "Machine tab with files, terminals, display and live resource usage" },
 } satisfies Record<string, Shot>;
+
+export const desktopShot = {
+  src: "/screens/desktop-overview-github-dark.png",
+  alt: "Tesseract desktop app with the sandbox overview and recent chats",
+  width: 2560,
+  height: 1600,
+};
 
 export const nav = [
   { label: "Agents", href: "/#agents" },
@@ -101,14 +108,14 @@ export const sections: Section[] = [
 export const agentSteps = [
   { label: "Read", detail: "src/auth/session.ts", state: "done" },
   { label: "Edit", detail: "session.ts  +12 −4", state: "done" },
-  { label: "Bash", detail: "bun run test", result: "84 passed", state: "done" },
+  { label: "Bash", detail: "bun run test", result: "148 passed", state: "done" },
   { label: "Build", detail: "android-apk · release", result: "64%", state: "running" },
 ];
 
 export const notifications = [
-  { title: "Claude finished", body: "expensifo · All 84 tests pass. Release APK is building.", time: "now" },
+  { title: "Claude finished", body: "pocket-notes · All 148 tests pass. Release APK is building.", time: "now" },
   { title: "Needs your approval", body: "Run ./gradlew assembleRelease?", time: "2m ago" },
-  { title: "Build ready", body: "expensifo-android-release-1.4.0.apk · 48.2 MB", time: "6m ago" },
+  { title: "Build ready", body: "pocket-notes-android-release-1.4.0.apk · 48.2 MB", time: "6m ago" },
 ];
 
 export const buildStages = [
@@ -120,10 +127,10 @@ export const buildStages = [
 
 export const build = {
   id: "bld_7f3k2q9xa1",
-  project: "expensifo",
+  project: "pocket-notes",
   target: "android-apk · release",
   progress: 64,
-  artifact: "expensifo-android-release-1.4.0.apk",
+  artifact: "pocket-notes-android-release-1.4.0.apk",
   sha: "sha256 9f2c…b41e",
 };
 

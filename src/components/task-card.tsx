@@ -89,7 +89,7 @@ export default function TaskCard() {
               <i />
             </span>
             <span className={styles.title}>Fix login crash</span>
-            <span className={styles.meta}>Opus · expensifo</span>
+            <span className={styles.meta}>Opus · pocket-notes</span>
           </header>
 
           <div className={styles.body}>

@@ -10,11 +10,11 @@ import Device from "./device";
 import styles from "./stage.module.css";
 
 const layout = [
-  { shot: shots.inboxLight, x: -440, y: 150, w: 250, depth: 2, delay: 1.25, className: "far" },
-  { shot: shots.runDark, x: -240, y: 70, w: 290, depth: 1, delay: 1.1, className: "near" },
+  { shot: shots.chats, x: -440, y: 150, w: 250, depth: 2, delay: 1.25, className: "far" },
+  { shot: shots.run, x: -240, y: 70, w: 290, depth: 1, delay: 1.1, className: "near" },
   { shot: shots.projects, x: 240, y: 70, w: 290, depth: 1, delay: 1.15, className: "near" },
-  { shot: shots.runLight, x: 440, y: 150, w: 250, depth: 2, delay: 1.3, className: "far" },
-  { shot: shots.inboxDark, x: 0, y: 0, w: 340, depth: 0, delay: 0.95, className: "front" },
+  { shot: shots.machine, x: 440, y: 150, w: 250, depth: 2, delay: 1.3, className: "far" },
+  { shot: shots.inbox, x: 0, y: 0, w: 340, depth: 0, delay: 0.95, className: "front" },
 ] as const;
 
 export default function Stage() {

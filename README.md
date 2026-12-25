@@ -15,8 +15,10 @@ bun run typecheck
 - Terms of Use: `src/content/terms.ts` (bump `updated` when editing)
 - Privacy Policy: `src/content/privacy.ts` (bump `updated` when editing)
 - Account deletion: `src/content/delete-account.ts`, served at `/delete-account`
-- Phone screenshots: `public/screens/*.png`, real 1206×2622 iPhone captures. The status bar (top 172 px) is filled with the screen background and redrawn as a clean 9:41 bar by `components/device.tsx`. The tailnet IP on `projects-dark.png` is blurred.
-- To swap a screenshot, replace the PNG (same size) and fill its top 172 px: `magick in.png -fill "#0d0d0d" -draw "rectangle 0,0 1205,172" out.png`
+- App screenshots: `public/screens/*.png`, captured from the real apps with invented demo data (projects `pocket-notes`, `atlas-web`, `orbit-desktop`, `trailhead`). Never capture a real sandbox: use demo data, so no project names, hosts or accounts are published.
+  - Phone: `iphone-*.png`, 1206×2622 (402×874 at 3x), GitHub Dark theme, from the mobile app's web build with iPhone 17 safe areas (62 top, 34 bottom). The status bar and home indicator areas are left empty: `components/device.tsx` draws them with the iPhone 17 frame.
+  - Desktop: `desktop-overview-github-dark.png`, 2560×1600, GitHub Dark theme, framed by `components/laptop.tsx`.
+- To swap a screenshot, add the PNG under a new file name and update `src/content/site.ts`. Reusing a name can leave browsers showing the cached old image.
 
 ## Environment
 
